@@ -1,6 +1,7 @@
 --- a/feeds/packages/lang/rust/Makefile
 +++ b/feeds/packages/lang/rust/Makefile
-@@ -88,9 +88,10 @@
+@@ -87,16 +87,17 @@
+ 
  define Host/Compile
  	$(RUST_SCCACHE_VARS) \
  	CARGO_HOME=$(CARGO_HOME) \
@@ -11,3 +12,9 @@
 +		--ci false \
  		dist build-manifest rustc rust-std cargo llvm-tools rust-src
  endef
+ 
+ define Host/Install
+ 	( \
+ 		cd $(HOST_BUILD_DIR)/build/dist ; \
+ 		for targz in *.tar.gz; do \
+ 			$(STAGING_DIR_HOST)/bin/libdeflate-gzip -dc "$$$$targz" | tar -xf - ; \
