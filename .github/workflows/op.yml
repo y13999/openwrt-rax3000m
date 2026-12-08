@@ -253,6 +253,10 @@ jobs:
         rm -rf *kernel.bin
         rm -rf *.sha
         rm -rf sha256sums
+        for f in *.itb; do
+          [ -e "$f" ] || continue
+          mv "$f" "${f%.itb}-${tag}.itb"
+        done
         echo "FIRMWARE=$PWD" >> $GITHUB_ENV
 
     - name: 上传固件到Releases
